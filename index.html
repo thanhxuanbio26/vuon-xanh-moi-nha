@@ -141,6 +141,17 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 details p{margin:0 0 12px;color:var(--mute)}
 #copied{font-size:14px;color:var(--water);margin-left:8px}
 textarea{width:100%;min-height:160px;font:14px/1.5 "Be Vietnam Pro",sans-serif;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.bot{margin-top:28px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.bot h3{margin:0;font-size:20px;font-weight:800}
+.log{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:4px}
+.msg{max-width:85%;padding:9px 13px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-line}
+.msg.b{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--leaf);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{color:var(--water);font-weight:600}
+.ask{display:flex;gap:8px}.ask input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--water)}
 footer{background:var(--deep);color:#cfe6d8;font-size:14px}
 @media(max-width:860px){.hero .wrap,.two,.tool{grid-template-columns:minmax(0,1fr)}.scroll{margin-left:0;width:100%}}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pkgs{grid-template-columns:minmax(0,1fr)}}
@@ -318,6 +329,17 @@ footer{background:var(--deep);color:#cfe6d8;font-size:14px}
   <details><summary>Mất điện thì cây có chết không?</summary><p>Rễ trong ống vẫn giữ ẩm được một thời gian ngắn. Gói Thông minh gửi cảnh báo khi bơm ngừng hoặc thùng cạn để bạn xử lý kịp.</p></details>
   <details><summary>Nhà ít nắng có trồng được không?</summary><p>Được. Bộ tư vấn sẽ tự thêm đèn LED quang hợp và gợi ý nhóm rau chịu bóng như xà lách, rau mầm.</p></details>
   <details><summary>Tôi có thể tự lắp không?</summary><p>Được. Bộ sản phẩm thiết kế để tự lắp theo video hướng dẫn, dùng nguồn điện 12V an toàn. Khách hàng ở phường Phủ Lý và phường Hà Nam được đội dự án đến lắp đặt tại nhà.</p></details>
+
+  <div class="bot" id="hoi-nhanh">
+    <h3>Hỏi nhanh Vườn Xanh</h3>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask" autocomplete="off" style="padding:0;border:0;background:none">
+      <input id="q" placeholder="Gõ câu hỏi, ví dụ: giá gói thông minh bao nhiêu?" maxlength="200" aria-label="Câu hỏi của bạn">
+      <button class="btn sun" type="submit">Gửi</button>
+    </form>
+    <p class="note" style="margin:0">Trợ lý tự động trả lời theo các câu hỏi thường gặp. Câu hỏi cụ thể hơn, đội dự án sẽ trả lời qua Zalo.</p>
+  </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -574,6 +596,46 @@ $('out').addEventListener('click',e=>{
 try{const s=JSON.parse(localStorage.getItem('vxmn')||'null');if(s){$('space').value=s.space;$('w').value=s.w;$('d').value=s.d;$('h').value=s.h;$('sun').value=s.sun;$('ppl').value=s.ppl;$('need').value=s.need}}catch(e){}
 $('f').addEventListener('input',()=>run());$('f').addEventListener('change',()=>run());$('f').addEventListener('submit',e=>e.preventDefault());
 run();
+
+/* ---- chatbot hỏi nhanh: so khớp từ khóa, chạy ngay trong trang ---- */
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9%\s]/g,' ').replace(/\s+/g,' ').trim();
+const ex=plan('mini',{w:.8,d:.4,h:.6,space:'bancong',sun:'cao'}),ex2=plan('a',{w:2,d:1,h:1.8,space:'bancong',sun:'vua'});
+const addOn=sum(ex.smart)-sum(ex.basic);
+const TV='<a href="#tu-van">mục Tư vấn &amp; báo giá</a>';
+const KB=[
+ {k:['gia','bao nhieu','chi phi','bao gia','dat khong','re','mac'],a:()=>`Giá tùy kích thước giàn. Ví dụ giàn mini để kệ khoảng ${vnd(ex.tB)} (gói Cơ bản); giàn chữ A 2 m trên ban công khoảng ${vnd(ex2.tB)} (Cơ bản) hoặc ${vnd(ex2.tS)} (Thông minh). Nhập số đo nhà bạn ở ${TV} để có báo giá chính xác.`},
+ {k:['thong minh','cam bien','esp32','dien thoai','canh bao','tu dong do','app'],a:()=>`Gói Thông minh có mạch ESP32 và cảm biến pH, EC/TDS, nhiệt độ, mực nước. Số liệu hiện trên điện thoại, có cảnh báo khi pH, EC lệch, thùng cạn hoặc bơm ngừng. So với gói Cơ bản, phần thiết bị thông minh thêm khoảng ${vnd(addOn)}.`},
+ {k:['co ban','hen gio','but tds','but do'],a:()=>`Gói Cơ bản gồm giàn, bơm, thùng dung dịch, ổ cắm hẹn giờ để bơm tự bật tắt, bút đo TDS cầm tay, dung dịch A–B và hạt giống vụ đầu. Hợp với gia đình muốn bắt đầu với chi phí thấp.`},
+ {k:['khac nhau','so sanh','nen chon','goi nao','chon goi'],a:()=>`Hai gói dùng chung phần giàn. Cơ bản: bạn tự đo bằng bút TDS, bơm chạy theo hẹn giờ. Thông minh: giàn tự đo và báo về điện thoại, hợp với nhà bận rộn hay vắng nhà.`},
+ {k:['lap dat','lap','phu ly','ha nam','den nha','van chuyen','giao','ship','gui','tinh khac','xa'],a:()=>`Ở phường Phủ Lý và phường Hà Nam, đội dự án đến tận nhà lắp đặt, chạy thử và hướng dẫn. Nơi khác, bộ sản phẩm được gửi kèm video hướng dẫn lắp từng bước, đội hỗ trợ qua Zalo.`},
+ {k:['tu lap','kho lap','de lap','video'],a:()=>`Bạn tự lắp được theo video hướng dẫn, dùng điện 12V an toàn. Nếu ở phường Phủ Lý hoặc phường Hà Nam, đội dự án sẽ đến lắp giúp.`},
+ {k:['nitrat','nitrate','doc','an toan','ton du','hoa chat'],a:()=>`Rau hút nitrat từ dung dịch nên có thể tích lũy nếu thu hoạch khi đang bón đậm. Khoảng 3–5 ngày trước thu hoạch, thay dung dịch bằng nước sạch để cây dùng bớt nitrat trong lá. Đội dự án nhắc lịch này trong dịch vụ đồng hành.`},
+ {k:['bao lau','thu hoach','may ngay','bao nhieu ngay','nhanh','khi nao an'],a:()=>`Rau ăn lá như cải ngọt, xà lách thường thu hoạch sau khoảng 30–35 ngày. Ươm hạt 5–7 ngày là cây ra lá mầm rồi đưa lên giàn.`},
+ {k:['san luong','du an','bao nhieu kg','du cho','gia dinh','may nguoi'],a:()=>`Mỗi hốc cho khoảng 0,08 kg rau mỗi tháng. Ví dụ giàn chữ A 2 m có ${ex2.plants} hốc, khoảng ${dec(ex2.kg)} kg mỗi tháng. Nhập số người ở ${TV} để biết giàn đáp ứng bao nhiêu phần trăm nhu cầu.`},
+ {k:['thuy canh','nft','hoi luu','la gi','hoat dong','nguyen ly','khong dat'],a:()=>`Thủy canh hồi lưu (NFT): cây đặt trong rọ trên ống nghiêng nhẹ, bơm đẩy dung dịch dinh dưỡng lên ống cao nhất, dung dịch chảy thành màng mỏng qua rễ rồi tự về thùng. Rễ vừa có khoáng vừa có oxy, lại tiết kiệm nước.`},
+ {k:['ph','ec','tds','pha','dung dich','dinh duong','a b','phan'],a:()=>`Pha dung dịch A và B theo tỉ lệ trên nhãn, giữ pH khoảng 5,5–6,5. Dùng bút TDS (gói Cơ bản) hoặc cảm biến (gói Thông minh) để biết khi nào cần pha thêm.`},
+ {k:['cham soc','vang la','vang','la vang','la bi vang','heo','sau','benh','thoi re','reu'],a:()=>`Lá vàng hay héo thường do pH, EC lệch, dung dịch quá nóng hoặc bơm ngừng. Hãy kiểm tra pH (5,5–6,5), mực nước và bơm. Bạn có thể gửi ảnh lá cho đội dự án qua Zalo để được tư vấn.`},
+ {k:['rau gi','trong gi','loai rau','cay gi','xa lach','cai','rau muong'],a:()=>`Hợp nhất là rau ăn lá: xà lách, cải ngọt, cải bẹ xanh, rau muống, húng, tía tô. Nơi ít nắng nên trồng xà lách, rau mầm.`},
+ {k:['nang','it nang','trong nha','den led','bong ram','toi'],a:()=>`Nhà ít nắng vẫn trồng được. Bộ tư vấn tự thêm đèn LED quang hợp khi bạn chọn dưới 3 giờ nắng hoặc đặt trong nhà.`},
+ {k:['dien','tien dien','mat dien','cup dien','bom'],a:()=>`Bơm chìm 12V công suất nhỏ, chạy theo chu kỳ nên tốn ít điện. Khi mất điện, rễ trong ống vẫn giữ ẩm một thời gian ngắn; gói Thông minh sẽ cảnh báo khi bơm ngừng hoặc thùng cạn.`},
+ {k:['kich thuoc','ban cong','hep','dien tich','do dac','vua khong','kieu gian','mo hinh','san thuong'],a:()=>`Có 5 kiểu giàn: treo tường, bậc thang, chữ A, tầng phẳng và mini để kệ. Nhập chiều rộng, sâu, cao của chỗ đặt giàn ở ${TV}, trang sẽ tự chọn kiểu giàn và vẽ sơ đồ cho bạn.`},
+ {k:['hang thang','vat tu','duy tri','ton kem'],a:()=>`Vật tư hằng tháng (dung dịch, hạt giống, giá thể) khoảng ${vnd(p('thang'))} cộng ${vnd(p('thangCay'))} mỗi hốc. Báo giá ở ${TV} có ghi con số cho giàn của bạn.`},
+ {k:['cong dong','ho tro','sau ban','bao hanh','dong hanh'],a:()=>`Sau khi mua, bạn vào cộng đồng Vườn Xanh Mỗi Nhà: hỏi đáp có người trả lời, nhật ký vườn, lịch trồng theo mùa ở Ninh Bình và góc trao đổi cây giống.`},
+ {k:['lien he','zalo','so dien thoai','mua','dat hang','dang ky','ai lam','doi du an','hoc sinh'],a:()=>`Vườn Xanh Mỗi Nhà là dự án của học sinh lớp A4K67, THPT Chuyên Biên Hòa. Để đặt mua, bạn để lại thông tin ở ${TV}, sao chép phiếu tư vấn và gửi cho đội qua Zalo.`},
+ {k:['chao','hello','hi','xin chao','alo'],a:()=>`Chào bạn! Bạn muốn hỏi về giá, cách lắp đặt, chăm sóc rau hay thời gian thu hoạch?`},
+ {k:['cam on','thanks','ok'],a:()=>`Cảm ơn bạn! Chúc vườn nhà bạn luôn xanh.`}
+].map(x=>({...x,f:x.k.map(fold)}));
+function reply(q){
+  const t=' '+fold(q)+' ';let best=null,score=0;
+  for(const it of KB){let s=0;for(const w of it.f)if(t.includes(' '+w+' ')||(w.length>4&&t.includes(w)))s+=w.split(' ').length;if(s>score){score=s;best=it}}
+  return best?best.a():`Mình chưa hiểu rõ câu hỏi này. Bạn để lại thông tin ở ${TV}, đội dự án sẽ liên hệ trả lời qua Zalo nhé.`;
+}
+function say(t,who){const d=document.createElement('div');d.className='msg '+who;if(who==='u')d.textContent=t;else d.innerHTML=t;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+function askBot(q){q=q.trim();if(!q)return;say(q,'u');setTimeout(()=>say(reply(q),'b'),250)}
+say('Xin chào! Mình là trợ lý Vườn Xanh. Bạn cứ gõ câu hỏi, có dấu hay không dấu đều được.','b');
+$('chips').innerHTML=['Giá bao nhiêu?','Có lắp tận nhà không?','Bao lâu thu hoạch?','Rau có tồn dư nitrat không?','Gói Thông minh có gì?'].map(c=>`<button type="button">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)askBot(b.textContent)});
+$('ask').addEventListener('submit',e=>{e.preventDefault();askBot($('q').value);$('q').value=''});
 }
 </script>
 </body>
