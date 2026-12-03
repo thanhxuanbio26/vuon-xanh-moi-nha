@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vườn Xanh Mỗi Nhà</title>
+<meta name="description" content="Giải pháp trồng rau sạch thủy canh hồi lưu NFT tại nhà: tư vấn giàn theo kích thước ban công, báo giá gói Cơ bản và Thông minh. Dự án khởi nghiệp của học sinh lớp A4K67, THPT Chuyên Biên Hòa, Ninh Bình.">
+<meta property="og:title" content="Vườn Xanh Mỗi Nhà">
+<meta property="og:image" content="img/rack.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -16 20 16%22%3E%3Cpath d=%22M0 0C-8-2-11-9-7-14C-3-11-1-6 0 0Z%22 fill=%22%233f9f4d%22/%3E%3Cpath d=%22M0 0C8-2 11-9 7-14C3-11 1-6 0 0Z%22 fill=%22%237ccf5a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thân thiện, rõ ràng, như một người hàng xóm trồng rau giỏi đang tư vấn
+   IDEA: tấm phiếu tư vấn của cửa hàng vật tư nông nghiệp, đo đạc ban công rồi ra bản vẽ và báo giá
+   PICTURE: giàn chữ A trên ban công đầy nắng; sơ đồ dòng dung dịch chạy thật; bản vẽ giàn theo đúng số đo khách nhập
+   COLOUR and TYPE: xanh lá đậm của lá rau là nền chủ đạo, xanh nước cho dung dịch, vàng nắng làm điểm nhấn; Be Vietnam Pro
+   LAYOUT: thanh menu, dải hero xanh đậm, các dải nội dung, công cụ tư vấn 2 cột (nhập liệu | kết quả), chân trang */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1712);--soft:light-dark(#eef6f0,#11231a);--ink:light-dark(#13261c,#e7f2ea);--mute:light-dark(#4d6157,#a5baae);
+--leaf:#135c38;--deep:light-dark(#0f3b27,#08251a);--water:light-dark(#0e7c8a,#4cc3cf);--sun:#ffc93c;--line:light-dark(#cfe0d5,#244234);
+--pipe:light-dark(#f7fbf9,#dfe9e4);--pipeO:light-dark(#8fa9a0,#6f8b81);--card:light-dark(#ffffff,#132a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center;text-decoration:none}
+.scroll{display:flex;gap:6px;overflow-x:auto;margin-left:auto}
+.scroll a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;color:#d9efe2}
+.scroll a:hover,.scroll a:focus-visible{background:#ffffff1f;color:#fff}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#cfe6d8;font-size:17px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none}
+.btn.sun{background:var(--sun);color:#1d1a08}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.heroimg{margin:0;position:relative;padding-bottom:56px}
+.heroimg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 20px 40px #0006}
+.heroimg .inset{position:absolute;width:42%;aspect-ratio:1;right:-8px;bottom:20px;border:5px solid var(--deep);border-radius:16px}
+.heroimg figcaption{position:absolute;left:0;bottom:16px;font-size:13px;color:#cfe6d8;max-width:52%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:s}
+.steps figure{margin:0}
+.steps img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.steps figcaption{margin-top:10px;font-size:15px}
+.steps figcaption b{display:block;font-size:17px}
+.ph{margin:0;position:relative}.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.ph figcaption{font-size:11px;color:var(--mute);margin-top:4px;line-height:1.3}.ph a{color:inherit}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:24px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.part svg{width:100%;height:auto;aspect-ratio:4/3;background:light-dark(#f1f6f3,#e8efeb);border-radius:10px}
+.part h3{margin:4px 0 0;font-size:17px}.part p{margin:0;font-size:14px;color:var(--mute);flex:1}
+.part b{font-size:16px;white-space:nowrap}.src{font-size:12px;color:var(--mute)}
+.g{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.g.gs{background:var(--water);color:#fff}.g.gb{background:var(--sun);color:#1d1a08}
+.ship{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.ship h3{font-size:22px;font-weight:800}
+.shipg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shipg p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:600px){.shipg{grid-template-columns:minmax(0,1fr)}}
+.lead{display:grid;gap:12px;margin-top:14px}
+.err{color:#c0392b;font-size:14px;margin:0;min-height:1.2em}
+.who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.who button{background:none;border:0;color:var(--water);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.pol{border-left:4px solid var(--water);background:color-mix(in srgb,var(--water) 10%,transparent);border-radius:8px;padding:10px 12px;font-size:15px;margin-top:12px}
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.pkg{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.pkg.smart{border:2px solid var(--water)}
+.pkg h3{font-size:24px;font-weight:800;margin-bottom:4px}
+.pkg .sub{color:var(--mute);margin:0 0 10px}
+.pkg img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.pkg ul{margin:0;padding-left:20px}.pkg li{margin:4px 0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cmp>div{border-radius:14px;padding:14px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.cmp .smart{border:2px solid var(--water);background:color-mix(in srgb,var(--water) 8%,transparent)}
+.cmp h4{margin:0;font-size:18px}
+.cmp ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.cmp .price{font-size:clamp(22px,3vw,28px);font-weight:800;white-space:nowrap}
+.cmp .smart .price{color:var(--water)}
+.sub2{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.facts div{border-top:1px solid #ffffff33;padding-top:10px;font-size:14px;color:#cfe6d8}
+.facts b{display:block;font-size:24px;color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.fig svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:10 14;animation:fl 1.4s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-48}}
+ul.ticks{padding:0;list-style:none;margin:16px 0 0}
+ul.ticks li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--water)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card svg{width:100%;height:auto;background:var(--soft);border-radius:10px;display:block;margin-bottom:10px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.need{font-size:14px;margin-top:8px!important;color:var(--ink)!important}
+.tool{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+input,select{font:16px "Be Vietnam Pro",sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:500}
+.seg label:has(input:checked){border-color:var(--water);background:color-mix(in srgb,var(--water) 12%,transparent)}
+.seg input,.chk input{width:auto;min-height:0}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:500}
+.result{background:var(--card);border:2px solid var(--leaf);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.tag{display:inline-block;background:var(--leaf);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.result h3{font-size:clamp(24px,3vw,32px);margin:10px 0 6px;font-weight:800}
+.why{color:var(--mute);margin:0 0 14px}
+.draw{background:var(--soft);border-radius:14px;padding:8px}
+.draw svg{width:100%;height:auto;display:block}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.specs div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.specs b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--sun);color:#1d1a08}
+.total b{font-size:clamp(26px,4vw,36px);white-space:nowrap}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.alts button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.alts button[aria-pressed=true]{border-color:var(--leaf);background:var(--leaf);color:#fff}
+.alts .no{opacity:.55;cursor:not-allowed}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.warn{background:color-mix(in srgb,var(--sun) 25%,transparent);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+details p{margin:0 0 12px;color:var(--mute)}
+#copied{font-size:14px;color:var(--water);margin-left:8px}
+textarea{width:100%;min-height:160px;font:14px/1.5 "Be Vietnam Pro",sans-serif;margin-top:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+footer{background:var(--deep);color:#cfe6d8;font-size:14px}
+@media(max-width:860px){.hero .wrap,.two,.tool{grid-template-columns:minmax(0,1fr)}.scroll{margin-left:0;width:100%}}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pkgs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cmp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:19px}table{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pl" viewBox="-10 -16 20 16"><path d="M0 0C-8-2-11-9-7-14C-3-11-1-6 0 0Z" fill="#3f9f4d"/><path d="M0 0C8-2 11-9 7-14C3-11 1-6 0 0Z" fill="#7ccf5a"/><path d="M0 0C-2-7 0-12 1-16C4-10 3-5 0 0Z" fill="#2c7f3f"/></symbol>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ef"/><stop offset="1" stop-color="#eaf7f1"/></linearGradient>
+</defs></svg>
+
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="22" viewBox="-10 -16 20 16" aria-hidden="true"><use href="#pl"/></svg>Vườn Xanh Mỗi Nhà</a>
+  <nav class="scroll" aria-label="Mục lục">
+    <a href="#thuy-canh">Thủy canh là gì</a><a href="#mo-hinh">Các mô hình</a><a href="#goi">Hai gói</a><a href="#linh-kien">Linh kiện</a><a href="#tu-van">Tư vấn &amp; báo giá</a><a href="#cong-dong">Cộng đồng</a><a href="#hoi-dap">Hỏi đáp</a>
+  </nav>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Vườn rau sạch vừa khít ban công nhà bạn</h1>
+    <p>Nhập kích thước không gian, chúng tôi đề xuất kiểu giàn thủy canh hồi lưu phù hợp, vẽ sơ đồ và báo giá trọn bộ. Sau khi lắp, bạn có cộng đồng người trồng rau cùng đồng hành.</p>
+    <div class="row"><a class="btn sun" href="#tu-van">Nhận tư vấn ngay</a><a class="btn ghost" href="#thuy-canh">Tìm hiểu thủy canh</a></div>
+    <div class="facts">
+      <div><b>Không đất</b>trồng sạch, gọn trên ban công</div>
+      <div><b>Tự động</b>bơm tuần hoàn, cảnh báo qua điện thoại</div>
+      <div><b>30–35 ngày</b>là thu được rau ăn lá</div>
+    </div>
+  </div>
+  <figure class="heroimg">
+    <img src="img/rack.jpg" alt="Giàn thủy canh hồi lưu ba tầng do đội tự lắp đặt" width="340" height="243">
+    <img class="inset" src="img/seed.jpg" alt="Cây con nảy mầm trên tấm mút xốp" width="505" height="275">
+    <figcaption>Ảnh thật: giàn thử nghiệm và cây con do đội tự trồng tại trường</figcaption>
+  </figure>
+</div></section>
+
+<section class="band" id="thuy-canh"><div class="wrap two">
+  <div>
+    <h2>Thủy canh hồi lưu (NFT) hoạt động thế nào?</h2>
+    <p class="lead">Cây không trồng trong đất mà đặt trong rọ trên các ống nhựa nghiêng nhẹ. Máy bơm đẩy dung dịch dinh dưỡng lên ống cao nhất, dung dịch chảy thành một màng mỏng qua rễ rồi tự chảy về thùng chứa.</p>
+    <ul class="ticks">
+      <li><b>Rễ vừa có khoáng vừa có oxy:</b> lớp dung dịch mỏng nên phần trên của rễ vẫn tiếp xúc với không khí.</li>
+      <li><b>Tiết kiệm nước:</b> dung dịch tuần hoàn liên tục, chỉ hao hụt do cây hút và bay hơi.</li>
+      <li><b>Kiểm soát dinh dưỡng:</b> theo dõi pH (khoảng 5,5–6,5) và EC/TDS để pha bổ sung đúng lúc.</li>
+      <li><b>Rau phù hợp:</b> xà lách, cải ngọt, cải bẹ xanh, rau muống, húng, tía tô.</li>
+    </ul>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 720 320" role="img" aria-label="Sơ đồ dòng dung dịch trong giàn NFT">
+      <g id="mech"></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band soft" id="quy-trinh"><div class="wrap">
+  <h2>Từ hạt giống đến bữa rau, chỉ bốn bước</h2>
+  <p class="lead">Ảnh chụp thực tế trong quá trình đội dự án trồng thử nghiệm.</p>
+  <div class="steps">
+    <figure><img src="img/tray.jpg" alt="Hạt nảy mầm trên các tấm mút xốp" loading="lazy"><figcaption><b>1. Ươm hạt</b>Làm ẩm mút xốp, gieo hạt, 5–7 ngày cây ra lá mầm.</figcaption></figure>
+    <figure><img src="img/pot.jpg" alt="Cây con đặt trong rọ trồng" loading="lazy"><figcaption><b>2. Đưa cây lên giàn</b>Đặt khối mút có cây con vào rọ trên ống trồng.</figcaption></figure>
+    <figure><img src="img/sol.jpg" alt="Pha dung dịch dinh dưỡng vào thùng" loading="lazy"><figcaption><b>3. Pha dung dịch</b>Pha dung dịch A và B theo tỉ lệ, chỉnh pH khoảng 5,5–6,5.</figcaption></figure>
+    <figure><img src="img/setup.jpg" alt="Thùng dung dịch, bộ điều khiển và máy tính lập trình" loading="lazy"><figcaption><b>4. Chạy tự động</b>Bơm chạy theo lịch; gói Thông minh tự đo và báo số liệu.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="mo-hinh"><div class="wrap">
+  <h2>Năm kiểu giàn cho năm kiểu không gian</h2>
+  <p class="lead">Mỗi nhà một không gian khác nhau. Bộ tư vấn bên dưới sẽ tự chọn kiểu giàn và số tầng theo đúng số đo bạn nhập.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band soft" id="goi"><div class="wrap">
+  <h2>Hai gói lựa chọn cho cùng một giàn</h2>
+  <p class="lead">Phần giàn trồng, bơm và thùng dung dịch giống nhau. Hai gói chỉ khác ở cách theo dõi và chăm sóc dung dịch.</p>
+  <div class="pkgs">
+    <div class="pkg">
+      <h3>Gói Cơ bản</h3><p class="sub">Dành cho gia đình muốn bắt đầu với chi phí thấp, tự tay chăm sóc.</p>
+      <ul>
+        <li>Giàn trồng, bơm chìm, thùng dung dịch, rọ và giá thể</li>
+        <li>Ổ cắm hẹn giờ: bơm tự bật tắt theo lịch</li>
+        <li>Bút đo TDS cầm tay để tự kiểm tra nồng độ dinh dưỡng</li>
+        <li>Dung dịch A–B và hạt giống cho vụ đầu</li>
+        <li>Video hướng dẫn lắp đặt, tham gia cộng đồng</li>
+      </ul>
+    </div>
+    <div class="pkg smart">
+      <img src="img/setup.jpg" alt="Bộ điều khiển và cảm biến kết nối với thùng dung dịch" loading="lazy">
+      <h3>Gói Thông minh</h3><p class="sub">Giàn tự đo số liệu và báo về điện thoại, phù hợp nhà bận rộn hoặc hay vắng nhà.</p>
+      <ul>
+        <li>Toàn bộ phần giàn như gói Cơ bản</li>
+        <li>Cảm biến pH, EC/TDS, nhiệt độ dung dịch và mực nước đo liên tục</li>
+        <li>Bộ điều khiển ESP32 bật tắt bơm theo lịch và theo số liệu</li>
+        <li>Xem số liệu trên điện thoại; cảnh báo khi pH, EC lệch ngưỡng, thùng cạn hoặc bơm ngừng</li>
+        <li>Nhật ký vườn tự động, chia sẻ lên cộng đồng để so sánh</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ship" id="van-chuyen">
+    <h3>Vận chuyển và lắp đặt</h3>
+    <div class="shipg">
+      <div><b>Phường Phủ Lý và phường Hà Nam</b><p>Đội dự án đến tận nhà lắp đặt, chạy thử và hướng dẫn cách pha dung dịch, chăm sóc cây.</p></div>
+      <div><b>Các khu vực khác</b><p>Bộ sản phẩm được gửi kèm video hướng dẫn lắp đặt chi tiết từng bước; đội dự án hỗ trợ qua Zalo khi cần.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="linh-kien"><div class="wrap">
+  <h2>Trong bộ sản phẩm có gì?</h2>
+  <p class="lead">Mỗi linh kiện kèm chức năng và đơn giá tham khảo. Nhãn màu cho biết linh kiện thuộc gói nào.</p>
+  <div class="parts" id="parts"></div>
+  <p class="note">Ảnh minh họa chủng loại linh kiện, lấy từ Wikimedia Commons theo giấy phép mở (bấm vào tên giấy phép để xem nguồn); sản phẩm thực tế trong bộ kit có thể khác về hình dáng, thương hiệu. Thùng chứa, cảm biến EC và hộp điện dùng hình vẽ.</p>
+</div></section>
+
+<section class="band soft" id="tu-van"><div class="wrap">
+  <h2>Tư vấn giàn thủy canh cho nhà bạn</h2>
+  <p class="lead">Đo phần không gian bạn định đặt giàn (chiều rộng dọc lan can hoặc bức tường, chiều sâu tính từ tường ra, chiều cao tối đa) rồi nhập vào đây. Kết quả cập nhật ngay.</p>
+  <div class="tool">
+    <form id="f" novalidate>
+      <label>Không gian đặt giàn
+        <select id="space">
+          <option value="bancong">Ban công chung cư / nhà phố</option>
+          <option value="santhuong">Sân thượng</option>
+          <option value="san">Sân, vườn nhỏ</option>
+          <option value="trongnha">Trong nhà, cạnh cửa sổ</option>
+        </select></label>
+      <div class="trio">
+        <label>Rộng (m)<input id="w" type="number" inputmode="decimal" min="0.3" max="10" step="0.1" value="2"></label>
+        <label>Sâu (m)<input id="d" type="number" inputmode="decimal" min="0.2" max="10" step="0.1" value="1"></label>
+        <label>Cao (m)<input id="h" type="number" inputmode="decimal" min="0.3" max="4" step="0.1" value="1.8"></label>
+      </div>
+      <label>Số giờ nắng chiếu trực tiếp mỗi ngày
+        <select id="sun">
+          <option value="cao">Trên 5 giờ</option>
+          <option value="vua" selected>3–5 giờ</option>
+          <option value="thap">Dưới 3 giờ</option>
+        </select></label>
+      <div class="trio" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+        <label>Số người<input id="ppl" type="number" inputmode="numeric" min="1" max="20" step="1" value="4"></label>
+        <label>Nhu cầu rau ăn lá
+          <select id="need">
+            <option value="0.5">Ít (bổ sung)</option>
+            <option value="1" selected>Vừa</option>
+            <option value="1.5">Nhiều</option>
+          </select></label>
+      </div>
+    </form>
+    <div class="result" id="out" aria-live="polite"></div>
+  </div>
+  <details style="margin-top:20px">
+    <summary>Bảng đơn giá linh kiện đang dùng để tính</summary>
+    <p>Cột Nguồn cho biết đơn giá đã đối chiếu với giá bán trên Shopee (tháng 11/2026) hay còn là ước tính. Đội dự án sẽ cập nhật theo giá mua thực tế.</p>
+    <div class="scroll"><table id="prices"></table></div>
+  </details>
+</div></section>
+
+<section class="band" id="cong-dong"><div class="wrap two">
+  <div>
+    <h2>Không chỉ bán giàn: một cộng đồng trồng rau cùng nhau</h2>
+    <p class="lead">Nhiều gia đình bỏ cuộc sau vài vụ vì cây vàng lá, dung dịch lệch pH hoặc không biết trồng gì theo mùa. Cộng đồng Vườn Xanh Mỗi Nhà giúp bạn đi tiếp.</p>
+  </div>
+  <ul class="ticks">
+    <li><b>Hỏi đáp có người trả lời:</b> gửi ảnh lá, nhận tư vấn từ đội dự án và giáo viên Sinh học.</li>
+    <li><b>Nhật ký vườn:</b> số liệu pH, EC của từng giàn được ghi lại để so sánh và rút kinh nghiệm.</li>
+    <li><b>Lịch trồng theo mùa ở Ninh Bình:</b> tổng hợp từ dữ liệu thực tế của các giàn trong cộng đồng.</li>
+    <li><b>Góc trao đổi:</b> chia sẻ cây con, hạt giống, giá thể giữa các thành viên.</li>
+  </ul>
+</div></section>
+
+<section class="band soft" id="hoi-dap"><div class="wrap" style="max-width:820px">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Rau thủy canh có tồn dư nitrat không?</summary><p>Rau hút nitrat từ dung dịch nên có thể tích lũy nếu thu hoạch ngay khi đang bón đậm. Khoảng 3–5 ngày trước thu hoạch, hãy thay dung dịch bằng nước sạch để cây sử dụng bớt lượng nitrat trong lá.</p></details>
+  <details><summary>Mỗi tháng tốn bao nhiêu tiền điện?</summary><p>Bơm chìm 12V công suất nhỏ, chạy theo chu kỳ hẹn giờ nên điện năng tiêu thụ thấp. Con số cụ thể phụ thuộc công suất bơm và lịch chạy, đội dự án sẽ đo thực tế trên giàn thử nghiệm.</p></details>
+  <details><summary>Mất điện thì cây có chết không?</summary><p>Rễ trong ống vẫn giữ ẩm được một thời gian ngắn. Gói Thông minh gửi cảnh báo khi bơm ngừng hoặc thùng cạn để bạn xử lý kịp.</p></details>
+  <details><summary>Nhà ít nắng có trồng được không?</summary><p>Được. Bộ tư vấn sẽ tự thêm đèn LED quang hợp và gợi ý nhóm rau chịu bóng như xà lách, rau mầm.</p></details>
+  <details><summary>Tôi có thể tự lắp không?</summary><p>Được. Bộ sản phẩm thiết kế để tự lắp theo video hướng dẫn, dùng nguồn điện 12V an toàn. Khách hàng ở phường Phủ Lý và phường Hà Nam được đội dự án đến lắp đặt tại nhà.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p style="margin:0"><b style="color:#fff">Vườn Xanh Mỗi Nhà</b> · Dự án khởi nghiệp của học sinh lớp A4K67, Trường THPT Chuyên Biên Hòa, Ninh Bình.</p>
+  <p style="margin:6px 0 0">Giá và sản lượng trên trang là ước tính để tham khảo.</p>
+</div></footer>
+
+<script>
+{
+/* ===== ĐƠN GIÁ (VNĐ) – THAM KHẢO, SỬA THEO GIÁ MUA THỰC TẾ TẠI ĐÂY ===== */
+const P={
+ ong:['Máng/ống trồng NFT, mỗi mét',50000],noi:['Bít đầu máng (2 đầu), mỗi ống',35000],ro:['Rọ nhựa + mút ươm, mỗi hốc',1000],
+ treoTang:['Giá đỡ treo tường, mỗi tầng',60000],
+ bac:['Khung bậc thang (phần cố định)',250000],bacTang:['Khung bậc thang, mỗi tầng',60000],
+ a:['Khung chữ A (phần cố định)',350000],aTang:['Khung chữ A, mỗi tầng',80000],
+ phang:['Khung tầng phẳng (phần cố định)',300000],phangTang:['Khung tầng phẳng, mỗi tầng',150000],
+ mini:['Khung kệ mini',150000],
+ thung:['Thùng chứa có nắp (phần cố định)',60000],thungLit:['Thùng chứa, mỗi lít',2000],
+ bomNho:['Bơm chìm 12V không chổi than (≤ 60 hốc)',70000],bomLon:['Bơm chìm 12V 6W, 300 L/h',155000],nguon:['Nguồn điện 12V',90000],
+ phuKien:['Ống cấp PE 16, ống hồi PVC 25, co, tê, van',80000],dinhDuong:['Dinh dưỡng A–B (cặp 1 lít)',79000],hatGiong:['Hạt giống vụ đầu',30000],
+ henGio:['Ổ cắm hẹn giờ cơ',110000],butTDS:['Bút đo TDS cầm tay',60000],
+ esp:['Mạch ESP32 + rơ-le',150000],ec:['Cảm biến TDS/EC',120000],ph:['Cảm biến pH (mô-đun + đầu dò BNC)',170000],nhiet:['Cảm biến nhiệt độ DS18B20 chống nước',75000],phao:['Cảm biến mực nước',40000],hop:['Hộp điện chống nước, dây, lắp ráp',80000],
+ led:['Đèn LED quang hợp, mỗi thanh',130000],lap:['Lắp đặt tại nhà (phường Phủ Lý, phường Hà Nam)',0],
+ thang:['Vật tư hằng tháng (phần cố định)',50000],thangCay:['Vật tư hằng tháng, mỗi hốc',500]
+};
+const p=k=>P[k][1];
+/* ===== THÔNG TIN ĐỘI DỰ ÁN – điền số Zalo để hiện nút liên hệ ===== */
+const TEAM={zalo:''};
+const AREA={phuly:'Phường Phủ Lý',hanam:'Phường Hà Nam',khac:'Phường/xã khác'};
+const INSTALL=['phuly','hanam'];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>v?vnd(v):'Miễn phí';
+let lead=null,editing=false;try{lead=JSON.parse(localStorage.getItem('vxmn_lead')||'null')}catch(e){}
+/* các mục đã đối chiếu giá trên Shopee (11/2026); còn lại là ước tính */
+const SHOPEE=new Set(['noi','ro','bomNho','bomLon','dinhDuong','henGio','butTDS','esp','ph','ec','nhiet','led']);
+const SPACING=0.12;      /* khoảng cách giữa các hốc (m) */
+const KG_CAY_THANG=0.08; /* sản lượng ước tính mỗi hốc mỗi tháng (kg) */
+const SPACE={bancong:'ban công',santhuong:'sân thượng',san:'sân, vườn',trongnha:'trong nhà'};
+const M={
+ treo:{name:'Giàn treo tường',minW:.8,minD:.25,minH:1,sp:['bancong','santhuong','trongnha'],why:'Bám sát tường nên chỉ cần chiều sâu rất nhỏ, hợp với ban công hẹp.'},
+ bac:{name:'Giàn bậc thang một mặt',minW:1,minD:.6,minH:1,sp:['bancong','santhuong','san'],why:'Các tầng lùi dần nên tầng nào cũng nhận đủ nắng từ một phía, dựa sát tường hoặc lan can.'},
+ a:{name:'Giàn chữ A hai mặt',minW:1.2,minD:.9,minH:1.2,sp:['bancong','santhuong','san'],why:'Trồng được hai mặt nên nhiều hốc nhất trên cùng diện tích sàn.'},
+ phang:{name:'Giàn tầng phẳng',minW:1.5,minD:1.2,minH:.8,sp:['santhuong','san'],why:'Trải rộng, đón nắng trọn ngày, hợp với sân thượng và sân rộng.'},
+ mini:{name:'Giàn mini để kệ',minW:.5,minD:.3,minH:.4,sp:['bancong','trongnha','santhuong'],why:'Nhỏ gọn để trên kệ hoặc bậu cửa, hợp khi chỉ muốn trồng ít rau gia vị.'}
+};
+const $=id=>document.getElementById(id);
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ';
+const dec=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:1});
+const sum=a=>a.reduce((s,x)=>s+x[1],0);
+
+function plan(k,I){
+  const L=k==='mini'?cl(Math.floor((I.w-.1)*10)/10,.4,.8):cl(Math.floor((I.w-.2)*2)/2,.5,3);
+  let lv=1,pipes=1,frame=[],rows=0;
+  if(k==='treo'){lv=cl(Math.floor((I.h-.35)/.25),1,6);pipes=lv;frame=[['Giá đỡ treo tường × '+lv,p('treoTang')*lv]]}
+  if(k==='bac'){lv=cl(Math.min(Math.floor(I.d/.18),Math.floor((I.h-.2)/.3)),1,5);pipes=lv;frame=[['Khung bậc thang '+lv+' tầng',p('bac')+p('bacTang')*lv]]}
+  if(k==='a'){lv=cl(Math.floor((I.h-.2)/.35),1,4);pipes=2*lv;frame=[['Khung chữ A '+lv+' tầng',p('a')+p('aTang')*lv]]}
+  if(k==='phang'){rows=cl(Math.floor((I.d-.1)/.2),2,10);lv=I.h>=1.6?2:1;pipes=rows*lv;frame=[['Khung tầng phẳng '+lv+' tầng',p('phang')+p('phangTang')*lv]]}
+  if(k==='mini'){lv=I.h>=.6?3:2;pipes=lv;frame=[['Khung kệ mini',p('mini')]]}
+  const holes=Math.max(1,Math.floor(L/SPACING)),plants=pipes*holes;
+  const tank=Math.max(20,Math.ceil(plants*.4/10)*10);
+  const led=I.space==='trongnha'||I.sun==='thap',ledN=led?lv:0;
+  const base=[['Máng/ống trồng NFT ('+dec(pipes*L)+' m)',pipes*L*p('ong')],['Bít đầu máng ('+pipes+' ống)',pipes*p('noi')],['Rọ + mút ươm ('+plants+' hốc)',plants*p('ro')],...frame,
+   ['Thùng dung dịch '+tank+' lít',p('thung')+p('thungLit')*tank],['Bơm chìm + nguồn 12V',(plants>60?p('bomLon'):p('bomNho'))+p('nguon')],['Ống cấp, ống hồi, co, tê, van',p('phuKien')],['Dinh dưỡng A–B + hạt giống vụ đầu',p('dinhDuong')+p('hatGiong')]];
+  if(led)base.push(['Đèn LED quang hợp × '+ledN,p('led')*ledN]);
+  if(I.area)base.push(I.inst?['Lắp đặt tại nhà ('+AREA[I.area]+')',p('lap')]:['Video hướng dẫn tự lắp đặt',0]);
+  const basic=[['Ổ cắm hẹn giờ',p('henGio')],['Bút đo TDS cầm tay',p('butTDS')]];
+  const smart=[['Mạch ESP32 + rơ-le',p('esp')],['Cảm biến pH',p('ph')],['Cảm biến EC/TDS',p('ec')],['Cảm biến nhiệt độ dung dịch',p('nhiet')],['Cảm biến mực nước',p('phao')],['Hộp điện, dây, lắp ráp',p('hop')]];
+  const b=sum(base);
+  return {k,L,lv,pipes,rows,holes,plants,tank,led,base,basic,smart,baseT:b,tB:b+sum(basic),tS:b+sum(smart),kg:plants*KG_CAY_THANG,month:p('thang')+plants*p('thangCay'),D:I.d,W:I.w,H:I.h};
+}
+function check(k,I){
+  const m=M[k],r=[];
+  if(!m.sp.includes(I.space))r.push('không hợp với '+SPACE[I.space]);
+  if(I.w<m.minW)r.push('cần rộng ≥ '+dec(m.minW)+' m');
+  if(I.d<m.minD)r.push('cần sâu ≥ '+dec(m.minD)+' m');
+  if(I.h<m.minH)r.push('cần cao ≥ '+dec(m.minH)+' m');
+  return r;
+}
+
+/* ---- bản vẽ ---- */
+const pipe=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--pipeO)" stroke-width="14" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--pipe)" stroke-width="10" stroke-linecap="round"/>`;
+const pls=(x1,x2,y,h,s=1)=>{const n=Math.min(h,9);let o='';for(let i=0;i<n;i++){const x=x1+(i+.5)*(x2-x1)/n;o+=`<use href="#pl" x="${x-10*s}" y="${y-17*s}" width="${20*s}" height="${16*s}"/>`}return o};
+const tx=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${a}" fill="var(--mute)" font-family="Be Vietnam Pro,sans-serif">${t}</text>`;
+const tank=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="26" rx="5" fill="#0e7c8a"/><rect x="${x}" y="${y}" width="${w}" height="7" rx="3" fill="#4cc3cf"/>`;
+const dim=(x1,x2,y,t)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--mute)"/><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}" stroke="var(--mute)"/><line x1="${x2}" y1="${y-5}" x2="${x2}" y2="${y+5}" stroke="var(--mute)"/>`+tx((x1+x2)/2,y-7,t);
+function draw(q){
+  let o='';const L=dec(q.L)+' m';
+  if(q.k==='treo'){const g=Math.min(36,130/q.lv);o+=`<rect x="16" y="20" width="14" height="200" fill="var(--line)"/>`;
+    for(let i=0;i<q.lv;i++){const y=172-i*g;o+=`<line x1="30" y1="${y}" x2="46" y2="${y}" stroke="var(--pipeO)" stroke-width="4"/>`+pipe(52,y,326,y+2)+pls(60,318,y,q.holes)}
+    o+=tank(250,196,80)+dim(52,326,26,'Dài ống '+L)}
+  if(q.k==='bac'){const w=Math.min(55,250/q.lv);let x0=50,path=`M${x0} 214`;
+    for(let i=0;i<q.lv;i++){const x=x0+i*w,y=190-i*34;path+=` L${x} ${y+14} L${x+w} ${y+14}`;o+=`<circle cx="${x+w/2}" cy="${y}" r="10" fill="var(--pipe)" stroke="var(--pipeO)" stroke-width="3"/>`+pls(x+w/2,x+w/2,y-6,1,1.3)}
+    o=`<path d="${path} L${x0+q.lv*w} 214 Z" fill="none" stroke="var(--pipeO)" stroke-width="4" stroke-linejoin="round"/>`+o+`<rect x="${x0+q.lv*w+4}" y="20" width="10" height="196" fill="var(--line)"/>`+tank(6,190,40)+dim(x0,x0+q.lv*w,234,'Sâu '+dec(q.D)+' m')+tx(300,40,'Nhìn ngang','end')}
+  if(q.k==='a'){const g=Math.min(40,150/q.lv);o+=`<path d="M70 214 L180 28 L290 214" fill="none" stroke="var(--pipeO)" stroke-width="5" stroke-linejoin="round"/>`;
+    for(let i=0;i<q.lv;i++){const y=190-i*g,dx=(y-28)/186*110;[180-dx-12,180+dx+12].forEach(x=>{o+=`<circle cx="${x}" cy="${y}" r="10" fill="var(--pipe)" stroke="var(--pipeO)" stroke-width="3"/>`+pls(x,x,y-6,1,1.3)})}
+    o+=tank(150,190,60)+dim(60,300,234,'Đáy rộng ~ '+dec(Math.min(q.D,1.2))+' m')+tx(350,40,'Nhìn ngang','end')}
+  if(q.k==='phang'){o+=`<rect x="36" y="44" width="288" height="160" rx="8" fill="none" stroke="var(--pipeO)" stroke-width="4"/>`;
+    for(let i=0;i<q.rows;i++){const y=52+(i+.5)*144/q.rows;o+=`<line x1="50" y1="${y}" x2="310" y2="${y}" stroke="var(--pipeO)" stroke-width="${Math.max(4,12-q.rows*.6)}" stroke-linecap="round"/>`;const n=Math.min(q.holes,12);for(let j=0;j<n;j++)o+=`<circle cx="${58+(j+.5)*244/n}" cy="${y}" r="${Math.max(3,7-q.rows*.35)}" fill="#3f9f4d"/>`}
+    o+=tx(180,30,'Nhìn từ trên xuống · '+q.lv+' tầng')+dim(36,324,232,'Dài ống '+L)}
+  if(q.k==='mini'){o+=`<rect x="90" y="50" width="180" height="166" rx="8" fill="none" stroke="var(--pipeO)" stroke-width="4"/>`;
+    if(q.led)o+=`<rect x="104" y="58" width="152" height="8" rx="4" fill="#ffc93c"/>`;
+    for(let i=0;i<q.lv;i++){const y=196-i*(120/q.lv);o+=pipe(108,y,252,y)+pls(112,248,y,q.holes)}
+    o+=dim(90,270,30,'Dài ống '+L)}
+  if(q.led&&q.k!=='mini')o+=tx(354,226,'+ đèn LED','end');
+  return `<svg viewBox="0 0 360 245" role="img" aria-label="Sơ đồ ${M[q.k].name}">${o}</svg>`;
+}
+
+/* ---- sơ đồ nguyên lý ---- */
+const y1=x=>40+(600-x)/540*18;
+let mc=`<rect x="480" y="215" width="140" height="70" rx="8" fill="#0e7c8a"/><rect x="480" y="215" width="140" height="16" rx="6" fill="#4cc3cf"/><rect x="584" y="252" width="24" height="24" rx="4" fill="#0f3b27"/>`;
+mc+=pipe(596,252,596,40)+pipe(600,40,60,58)+pipe(60,58,60,105)+pipe(60,105,560,122)+pipe(560,122,560,165)+pipe(560,165,60,182)+pipe(60,182,60,236)+pipe(60,236,488,236);
+mc+=`<path class="flow" d="M596 252 L596 40 L60 58 L60 105 L560 122 L560 165 L60 182 L60 236 L488 236" fill="none" stroke="#4cc3cf" stroke-width="4" stroke-linecap="round"/>`;
+for(let x=130;x<=530;x+=80){mc+=`<use href="#pl" x="${x-12}" y="${y1(x)-26}" width="24" height="20"/><use href="#pl" x="${x-12}" y="${105+(x-60)/500*17-26}" width="24" height="20"/><use href="#pl" x="${x-12}" y="${165+(560-x)/500*17-26}" width="24" height="20"/>`}
+mc+=tx(70,22,'Màng dung dịch mỏng chảy qua rễ cây','start')+tx(612,140,'Bơm đẩy lên','start')+tx(628,270,'Bơm chìm','start')+tx(550,306,'Thùng dung dịch')+tx(78,258,'Hồi lưu về thùng, bổ sung oxy','start');
+$('mech').innerHTML=mc;
+
+/* ---- linh kiện: hình minh họa ---- */
+const G='stroke="#7d918a" stroke-width="1.5"';
+const PARTS=[
+ {k:'ong',goi:'Cả hai gói',fn:'Máng trồng nằm nghiêng nhẹ, dung dịch chảy thành màng mỏng bên trong, rễ cây hút nước và khoáng.',
+  s:`<path d="M10 42 L88 42 L110 28 L32 28Z" fill="#f6f9f8" ${G}/><rect x="10" y="42" width="78" height="26" fill="#e4ece9" ${G}/><path d="M88 42 L110 28 L110 54 L88 68Z" fill="#cbd9d3" ${G}/>${[36,56,76].map(x=>`<ellipse cx="${x+6}" cy="35" rx="7" ry="3.2" fill="#5f716b"/>`).join('')}`},
+ {k:'ro',goi:'Cả hai gói',fn:'Rọ nhựa phi 55 giữ cây trên máng; mút ươm làm giá thể giữ ẩm cho rễ non.',
+  s:`<ellipse cx="60" cy="26" rx="24" ry="6" fill="#3a3f3d"/><path d="M36 26 L42 76 L78 76 L84 26Z" fill="#2c302f"/>${[46,54,62,70].map(x=>`<rect x="${x}" y="36" width="4" height="30" rx="2" fill="#6f7a76"/>`).join('')}<ellipse cx="60" cy="27" rx="18" ry="4" fill="#8a5a33"/><use href="#pl" x="48" y="4" width="24" height="20"/>`},
+ {k:'khung',goi:'Cả hai gói',fn:'Khung thép sơn tĩnh điện đỡ các tầng máng; kiểu dáng thay đổi theo không gian (treo tường, chữ A, bậc thang...).',
+  s:`<path d="M20 80 L60 12 L100 80" fill="none" stroke="#56635e" stroke-width="5" stroke-linejoin="round"/><path d="M34 56 H86 M44 40 H76" stroke="#56635e" stroke-width="3"/>${[[30,66],[90,66],[40,50],[80,50],[50,34],[70,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#f6f9f8" ${G}/>`).join('')}`},
+ {k:'thung',goi:'Cả hai gói',fn:'Thùng nhựa có nắp chứa dung dịch dinh dưỡng; nắp kín giúp hạn chế rêu tảo và bay hơi.',
+  s:`<path d="M22 30 L98 30 L92 80 L28 80Z" fill="#2f8a5b"/><rect x="18" y="22" width="84" height="10" rx="3" fill="#24704a"/><path d="M28 48 L92 48" stroke="#8fd3b0" stroke-width="2" stroke-dasharray="4 4"/><rect x="50" y="14" width="20" height="8" rx="2" fill="#24704a"/>`},
+ {k:'bomNho',goi:'Cả hai gói',fn:'Bơm chìm đặt trong thùng, đẩy dung dịch lên máng cao nhất; dùng điện 12V an toàn.',
+  s:`<rect x="34" y="36" width="52" height="36" rx="8" fill="#1f2423"/><rect x="40" y="42" width="40" height="8" rx="3" fill="#3d4543"/><rect x="54" y="16" width="12" height="22" rx="3" fill="#2d3331"/>${[40,58,76].map(x=>`<ellipse cx="${x+2}" cy="76" rx="5" ry="3" fill="#7c8a85"/>`).join('')}<path d="M86 60 C100 60 104 70 112 72" stroke="#111" stroke-width="3" fill="none"/>`},
+ {k:'nguon',goi:'Cả hai gói',fn:'Bộ đổi nguồn 220V sang 12V cấp điện cho bơm và bộ điều khiển.',
+  s:`<rect x="30" y="30" width="44" height="32" rx="6" fill="#262b2a"/><rect x="36" y="36" width="20" height="4" rx="2" fill="#4a5250"/><path d="M74 46 C92 46 90 70 104 70" stroke="#1b1f1e" stroke-width="3" fill="none"/><rect x="100" y="66" width="12" height="8" rx="2" fill="#9aa6a2"/><rect x="16" y="40" width="14" height="4" fill="#c9cfcd"/><rect x="16" y="48" width="14" height="4" fill="#c9cfcd"/>`},
+ {k:'phuKien',goi:'Cả hai gói',fn:'Ống cấp PE 16 mm, ống hồi PVC 25 mm, co, tê và van chỉnh lưu lượng cho từng tầng.',
+  s:`<circle cx="36" cy="46" r="20" fill="none" stroke="#1d1f1f" stroke-width="5"/><circle cx="36" cy="46" r="12" fill="none" stroke="#1d1f1f" stroke-width="5"/><path d="M70 30 H86 V54" stroke="#8fa39c" stroke-width="12" fill="none"/><path d="M70 30 H86 V54" stroke="#eef3f1" stroke-width="8" fill="none"/><path d="M66 66 H106 M86 66 V82" stroke="#8fa39c" stroke-width="12"/><path d="M66 66 H106 M86 66 V82" stroke="#eef3f1" stroke-width="8"/><rect x="92" y="22" width="18" height="6" rx="3" fill="#d6453d"/>`},
+ {k:'dinhDuong',goi:'Cả hai gói',fn:'Cặp dung dịch A và B pha loãng với nước theo tỉ lệ, cung cấp đủ khoáng đa lượng và vi lượng cho rau.',
+  s:`${[[30,'A','#2f6db3'],[66,'B','#d07a1c']].map(([x,t,c])=>`<rect x="${x}" y="28" width="26" height="50" rx="6" fill="#f3f6f5" ${G}/><rect x="${x+7}" y="16" width="12" height="12" rx="2" fill="${c}"/><rect x="${x+3}" y="42" width="20" height="22" rx="3" fill="${c}"/><text x="${x+13}" y="58" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">${t}</text>`).join('')}`},
+ {k:'hatGiong',goi:'Cả hai gói',fn:'Hạt giống rau ăn lá cho vụ đầu: cải ngọt, xà lách, cải bẹ xanh.',
+  s:`<path d="M34 18 H86 V80 H34Z" fill="#f6efd9" ${G}/><path d="M34 18 H86 V30 H34Z" fill="#c9b27a"/><use href="#pl" x="44" y="36" width="32" height="26"/><path d="M42 70 H78" stroke="#c9b27a" stroke-width="3"/>`},
+ {k:'henGio',goi:'Gói Cơ bản',fn:'Ổ cắm hẹn giờ cơ: cài các khoảng thời gian để bơm tự bật, tự tắt trong ngày.',
+  s:`<rect x="30" y="16" width="60" height="62" rx="8" fill="#f4f6f5" ${G}/><circle cx="60" cy="44" r="20" fill="#fff" ${G}/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<rect x="${59+17*Math.sin(a)}" y="${43-17*Math.cos(a)}" width="2.5" height="5" fill="${i%3?'#7d918a':'#d6453d'}" transform="rotate(${i*30} ${60+17*Math.sin(a)} ${44-17*Math.cos(a)})"/>`}).join('')}<circle cx="60" cy="44" r="4" fill="#7d918a"/><rect x="50" y="70" width="4" height="6" fill="#bfc8c4"/><rect x="66" y="70" width="4" height="6" fill="#bfc8c4"/>`},
+ {k:'butTDS',goi:'Gói Cơ bản',fn:'Bút đo TDS cầm tay: nhúng vào thùng để biết nồng độ dinh dưỡng, từ đó pha thêm A–B khi cần.',
+  s:`<rect x="50" y="10" width="20" height="62" rx="6" fill="#eef2f1" ${G}/><rect x="54" y="18" width="12" height="16" rx="2" fill="#a9d3b6"/><text x="60" y="30" font-size="7" text-anchor="middle" fill="#1d3b2a" font-weight="700">850</text><rect x="54" y="72" width="12" height="10" rx="2" fill="#5f716b"/><circle cx="60" cy="46" r="3" fill="#2f6db3"/>`},
+ {k:'esp',goi:'Gói Thông minh',fn:'Mạch ESP32 có Wi-Fi đọc số liệu từ các cảm biến, điều khiển bơm qua rơ-le và gửi số liệu lên điện thoại.',
+  s:`<rect x="14" y="26" width="56" height="40" rx="3" fill="#1d3f8f"/><rect x="28" y="34" width="26" height="22" rx="2" fill="#c7ccd1"/>${Array.from({length:9},(_,i)=>`<rect x="${17+i*6}" y="22" width="3" height="5" fill="#d9b64a"/><rect x="${17+i*6}" y="65" width="3" height="5" fill="#d9b64a"/>`).join('')}<rect x="76" y="32" width="32" height="30" rx="3" fill="#2a6fc9"/><rect x="82" y="38" width="20" height="16" rx="2" fill="#13398a"/><text x="92" y="74" font-size="8" text-anchor="middle" fill="#7d918a">rơ-le</text>`},
+ {k:'ph',goi:'Gói Thông minh',fn:'Đầu dò pH ngâm trong dung dịch đo độ chua liên tục; mạch chuyển đổi gửi tín hiệu về ESP32.',
+  s:`<rect x="24" y="8" width="12" height="56" rx="5" fill="#e9eef0" ${G}/><circle cx="30" cy="70" r="7" fill="#d6e7ef" ${G}/><rect x="25" y="8" width="10" height="10" fill="#1d1f1f"/><path d="M30 8 C30 -2 60 -2 64 30" stroke="#1d1f1f" stroke-width="2.5" fill="none"/><rect x="56" y="30" width="44" height="30" rx="3" fill="#1d3f8f"/><circle cx="66" cy="45" r="6" fill="#c9cfcd"/><rect x="80" y="38" width="12" height="14" fill="#13398a"/><text x="78" y="74" font-size="9" text-anchor="middle" fill="#7d918a">pH</text>`},
+ {k:'ec',goi:'Gói Thông minh',fn:'Cảm biến EC/TDS đo nồng độ muối khoáng trong dung dịch, báo khi cần pha thêm dinh dưỡng.',
+  s:`<rect x="24" y="10" width="14" height="50" rx="4" fill="#1d1f1f"/><rect x="27" y="60" width="2.5" height="16" fill="#c9cfcd"/><rect x="33" y="60" width="2.5" height="16" fill="#c9cfcd"/><path d="M31 10 C31 0 62 0 66 30" stroke="#1d1f1f" stroke-width="2.5" fill="none"/><rect x="58" y="30" width="42" height="28" rx="3" fill="#1d3f8f"/><rect x="66" y="38" width="14" height="12" fill="#13398a"/><text x="79" y="72" font-size="9" text-anchor="middle" fill="#7d918a">EC/TDS</text>`},
+ {k:'nhiet',goi:'Gói Thông minh',fn:'Đầu dò nhiệt độ bằng thép không gỉ; nhiệt độ dung dịch quá cao làm giảm oxy hòa tan và hại rễ.',
+  s:`<rect x="20" y="40" width="40" height="9" rx="4" fill="#b8c2c6" ${G}/><path d="M60 44 C80 44 80 20 100 22" stroke="#1d1f1f" stroke-width="3" fill="none"/><text x="40" y="70" font-size="10" text-anchor="middle" fill="#7d918a">°C</text>`},
+ {k:'phao',goi:'Gói Thông minh',fn:'Cảm biến mực nước dạng phao: báo khi thùng sắp cạn để bơm không chạy khô.',
+  s:`<rect x="54" y="10" width="12" height="20" rx="2" fill="#f4f6f5" ${G}/><rect x="58" y="30" width="4" height="44" fill="#c9cfcd"/><rect x="50" y="46" width="20" height="16" rx="5" fill="#f2f4f3" ${G}/><path d="M30 60 Q60 54 90 60" stroke="#4cc3cf" stroke-width="3" fill="none"/><path d="M60 10 C60 0 86 0 92 10" stroke="#1d1f1f" stroke-width="2.5" fill="none"/>`},
+ {k:'hop',goi:'Gói Thông minh',fn:'Hộp điện chống nước bảo vệ mạch điều khiển, kèm dây nối và công lắp ráp.',
+  s:`<rect x="26" y="20" width="68" height="52" rx="6" fill="#dfe5e3" ${G}/><rect x="32" y="26" width="56" height="40" rx="4" fill="#eef2f1" ${G}/>${[38,50,62,74].map(x=>`<circle cx="${x+4}" cy="76" r="3" fill="#56635e"/>`).join('')}`},
+ {k:'led',goi:'Khi ít nắng',fn:'Đèn LED quang hợp phát ánh sáng đỏ và xanh lam, bổ sung cho nơi có dưới 3 giờ nắng hoặc đặt trong nhà.',
+  s:`<rect x="14" y="24" width="92" height="12" rx="6" fill="#2a2f2e"/>${Array.from({length:10},(_,i)=>`<circle cx="${20+i*9}" cy="30" r="2.6" fill="${i%3===1?'#4a7dff':'#ff4d6d'}"/>`).join('')}<path d="M20 38 L8 82 H112 L100 38Z" fill="#c64bff" opacity=".14"/>`}
+];
+
+
+const PHOTO={"ong": {"title": "Nutrient film technique hydroponics.jpg", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "artist": "Oregon State University", "page": "https://commons.wikimedia.org/wiki/File:Nutrient_film_technique_hydroponics.jpg"}, "ro": {"title": "Baby Hungarian Wax Peppers in a hydroponic net basket.jpg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "artist": "Accuruss", "page": "https://commons.wikimedia.org/wiki/File:Baby_Hungarian_Wax_Peppers_in_a_hydroponic_net_basket.jpg"}, "khung": {"title": "Vertical Hydroponics Lettuce.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Battledp", "page": "https://commons.wikimedia.org/wiki/File:Vertical_Hydroponics_Lettuce.jpg"}, "bomNho": {"title": "Eheim type 2011, pump 101101993-4232.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Raimond Spekking", "page": "https://commons.wikimedia.org/wiki/File:Eheim_type_2011,_pump_101101993-4232.jpg"}, "nguon": {"title": "Zasilacz 12V 1A.jpg", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "artist": "Rrudzik", "page": "https://commons.wikimedia.org/wiki/File:Zasilacz_12V_1A.jpg"}, "phuKien": {"title": "UPVC pipe and fitting.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Mekalshan", "page": "https://commons.wikimedia.org/wiki/File:UPVC_pipe_and_fitting.jpg"}, "dinhDuong": {"title": "GETOE is Liquid Organics Fertillizer.jpg", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "artist": "Alamgetoe", "page": "https://commons.wikimedia.org/wiki/File:GETOE_is_Liquid_Organics_Fertillizer.jpg"}, "hatGiong": {"title": "Vegetable Seed Packets.jpg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "artist": "ParentingPatch", "page": "https://commons.wikimedia.org/wiki/File:Vegetable_Seed_Packets.jpg"}, "henGio": {"title": "Ipower 24 Hour Plug-in Mechanical Electric Outlet Timer.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Zenhydro", "page": "https://commons.wikimedia.org/wiki/File:Ipower_24_Hour_Plug-in_Mechanical_Electric_Outlet_Timer.jpg"}, "butTDS": {"title": "TDS meter 2.jpg", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "artist": "Dqwyy", "page": "https://commons.wikimedia.org/wiki/File:TDS_meter_2.jpg"}, "esp": {"title": "ESP32 Dev Board.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Edwiyanto", "page": "https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg"}, "ph": {"title": "PH meter 2014.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Vis M", "page": "https://commons.wikimedia.org/wiki/File:PH_meter_2014.jpg"}, "nhiet": {"title": "Sensor DS18B20.jpg", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "artist": "Leonardo Postay", "page": "https://commons.wikimedia.org/wiki/File:Sensor_DS18B20.jpg"}, "phao": {"title": "Float switch off.jpg", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "artist": "Martin Meise", "page": "https://commons.wikimedia.org/wiki/File:Float_switch_off.jpg"}, "led": {"title": "Led digital visuals-3 grow lights PNr°0080.jpg", "license": "CC BY-SA 3.0 at", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en", "artist": "D-Kuru", "page": "https://commons.wikimedia.org/wiki/File:Led_digital_visuals-3_grow_lights_PNr%C2%B00080.jpg"}};
+const PN={ong:'Máng trồng NFT',ro:'Rọ nhựa + mút ươm',khung:'Khung giàn',thung:'Thùng dung dịch có nắp',bomNho:'Bơm chìm 12V',nguon:'Nguồn điện 12V',phuKien:'Ống cấp, ống hồi, co, tê, van',dinhDuong:'Dinh dưỡng A–B',hatGiong:'Hạt giống',henGio:'Ổ cắm hẹn giờ',butTDS:'Bút đo TDS',esp:'Mạch ESP32 + rơ-le',ph:'Cảm biến pH',ec:'Cảm biến EC/TDS',nhiet:'Cảm biến nhiệt độ',phao:'Cảm biến mực nước',hop:'Hộp điện chống nước',led:'Đèn LED quang hợp'};
+const PU={ong:' / mét',ro:' / hốc',thung:' + 2.000 đ/lít',led:' / thanh',dinhDuong:' / cặp 1 lít'};
+const pr=k=>k==='khung'?'Theo kiểu giàn':k==='bomNho'?vnd(p('bomNho'))+' – '+vnd(p('bomLon')):k==='thung'?vnd(p('thung'))+PU.thung:vnd(p(k))+(PU[k]||'');
+$('parts').innerHTML=PARTS.map(x=>`<div class="part">${PHOTO[x.k]?`<figure class="ph"><img src="img/lk/${x.k}.jpg" alt="${PN[x.k]}" loading="lazy" width="400" height="300"><figcaption>Ảnh: ${PHOTO[x.k].artist}, <a href="${PHOTO[x.k].page}">${PHOTO[x.k].license}</a></figcaption></figure>`:`<svg viewBox="0 0 120 90" role="img" aria-label="${PN[x.k]}">${x.s}</svg>`}<span class="g ${x.goi==='Gói Thông minh'?'gs':x.goi==='Gói Cơ bản'?'gb':''}">${x.goi}</span><h3>${PN[x.k]}</h3><p>${x.fn}</p><b>${pr(x.k)}</b><small class="src">${SHOPEE.has(x.k)?'Giá tham khảo Shopee, 11/2026':'Giá ước tính, chờ khảo sát'}</small></div>`).join('');
+
+/* ---- thẻ mô hình ---- */
+const demo={w:1.6,d:1.3,h:1.8,space:'santhuong',sun:'cao'};
+$('cards').innerHTML=Object.keys(M).map(k=>{const m=M[k];return `<div class="card">${draw(plan(k,{...demo,w:k==='mini'?.8:1.6}))}<h3>${m.name}</h3><p>${m.why}</p><p class="need">Cần tối thiểu: rộng ${dec(m.minW)} m · sâu ${dec(m.minD)} m · cao ${dec(m.minH)} m</p></div>`}).join('');
+$('prices').innerHTML='<tr><th>Hạng mục</th><th class="n">Đơn giá</th><th>Nguồn</th></tr>'+Object.entries(P).map(([k,[n,v]])=>`<tr><td>${n}</td><td class="n">${vnd(v)}</td><td>${SHOPEE.has(k)?'Shopee 11/2026':'Ước tính'}</td></tr>`).join('');
+
+/* ---- tư vấn ---- */
+let pick=null,last=null;
+function read(){return{space:$('space').value,w:num($('w').value),d:num($('d').value),h:num($('h').value),sun:$('sun').value,ppl:Math.max(1,Math.round(num($('ppl').value))||1),need:num($('need').value),area:lead?lead.area:'',inst:!!lead&&INSTALL.includes(lead.area)}}
+function gate(){
+  if($('lead'))return;
+  $('out').innerHTML=`<span class="tag">Bước cuối</span><h3>Để lại thông tin để xem tư vấn và báo giá</h3>
+  <p class="why">Đội dự án dùng thông tin này để gửi báo giá chi tiết và hẹn lịch lắp đặt. Khách hàng ở phường Phủ Lý và phường Hà Nam được lắp đặt tại nhà.</p>
+  <form id="lead" class="lead" novalidate>
+   <label>Họ và tên<input id="ln" autocomplete="name" maxlength="80"></label>
+   <label>Số điện thoại (Zalo)<input id="lp" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678" maxlength="20"></label>
+   <label>Khu vực<select id="la"><option value="">Chọn khu vực</option>${Object.entries(AREA).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+   <label>Địa chỉ cụ thể<input id="ld" autocomplete="street-address" placeholder="Số nhà, đường, tổ dân phố" maxlength="160"></label>
+   <label class="chk"><input type="checkbox" id="lc">Tôi đồng ý để đội dự án dùng thông tin này để liên hệ tư vấn, báo giá.</label>
+   <p class="err" id="le" role="alert"></p>
+   <button class="btn sun" type="submit">Xem tư vấn và báo giá</button>
+   <p class="note">Thông tin chỉ dùng để liên hệ tư vấn, không chia sẻ cho bên thứ ba.</p>
+  </form>`;
+  if(lead){$('ln').value=lead.name;$('lp').value=lead.phone;$('la').value=lead.area;$('ld').value=lead.addr;$('lc').checked=true}
+}
+function run(user){
+  if(!lead||editing){gate();return}
+  const I=read();try{localStorage.setItem('vxmn',JSON.stringify(I))}catch(e){}
+  const need=I.ppl*I.need*4.3;
+  const all=Object.keys(M).map(k=>({k,bad:check(k,I)}));
+  const ok=all.filter(a=>!a.bad.length).map(a=>plan(a.k,I));
+  if(!ok.length){$('out').innerHTML=`<span class="tag">Chưa tìm được mô hình</span><h3>Không gian hơi nhỏ</h3><p class="why">Kiểu giàn nhỏ nhất cần rộng ít nhất 0,5 m, sâu 0,3 m và cao 0,4 m. Hãy kiểm tra lại số đo hoặc chọn loại không gian khác.</p>`;return}
+  const best=ok.filter(q=>q.kg>=need).sort((a,b)=>a.baseT-b.baseT)[0]||ok.slice().sort((a,b)=>b.plants-a.plants)[0];
+  if(user!=='keep'||!pick||!ok.find(q=>q.k===pick))pick=best.k;
+  const q=ok.find(x=>x.k===pick),pct=Math.round(q.kg/need*100);last={q,I,pct};
+  const lvName=q.k==='a'?q.lv+' tầng × 2 mặt':q.lv+' tầng';
+  const li=a=>a.map(([n,v])=>`<li>${n}: ${vnd(v)}</li>`).join('');
+  const inside=INSTALL.includes(lead.area);
+  $('out').innerHTML=`<div class="who"><span>Báo giá cho <b>${esc(lead.name)}</b> · ${esc(lead.phone)} · ${esc(AREA[lead.area])}</span><button type="button" id="editLead">Sửa thông tin</button></div>
+  <span class="tag">${q.k===best.k?'Đề xuất phù hợp nhất':'Phương án bạn chọn'}</span>
+  <h3>${M[q.k].name}</h3>
+  <p class="why">${M[q.k].why} Với ${q.plants} hốc trồng, giàn cho khoảng ${dec(q.kg)} kg rau mỗi tháng, đáp ứng khoảng ${pct}% nhu cầu rau ăn lá của ${I.ppl} người.</p>
+  <div class="draw">${draw(q)}</div>
+  <div class="specs">
+   <div><b>${lvName}</b>số tầng</div><div><b>${q.pipes} ống × ${dec(q.L)} m</b>ống trồng</div><div><b>${q.plants} hốc</b>trồng cùng lúc</div>
+   <div><b>${q.tank} lít</b>thùng dung dịch</div><div><b>~${dec(q.kg)} kg</b>rau mỗi tháng</div><div><b>${pct}%</b>nhu cầu gia đình</div>
+  </div>
+  ${q.led?`<div class="warn">Không gian ${I.space==='trongnha'?'trong nhà':'ít nắng'}: bộ sản phẩm đã thêm đèn LED quang hợp. Nên trồng xà lách, rau mầm, cải ngọt.</div>`:''}
+  <p style="font-weight:600;margin:16px 0 4px">Phần giàn (chung cho cả hai gói)</p>
+  <table class="stack"><tr><th>Hạng mục</th><th class="n">Thành tiền</th></tr>${q.base.map(([n,v])=>`<tr><td>${n}</td><td class="n">${money(v)}</td></tr>`).join('')}<tr><td><b>Cộng phần giàn</b></td><td class="n"><b>${vnd(q.baseT)}</b></td></tr></table>
+  <div class="cmp">
+    <div><h4>Gói Cơ bản</h4><ul>${li(q.basic)}</ul><div class="sub2"><span>Tự đo bằng bút, bơm theo giờ</span></div><span class="price">${vnd(q.tB)}</span></div>
+    <div class="smart"><h4>Gói Thông minh</h4><ul>${li(q.smart)}</ul><div class="sub2"><span>Tự đo, báo số liệu và cảnh báo về điện thoại</span></div><span class="price">${vnd(q.tS)}</span></div>
+  </div>
+  <div class="pol">${inside?`<b>Lắp đặt tại nhà:</b> địa chỉ của bạn thuộc ${esc(AREA[lead.area])}, đội dự án sẽ đến lắp đặt, chạy thử và hướng dẫn sử dụng.`:`<b>Tự lắp theo video:</b> bộ sản phẩm được gửi kèm video hướng dẫn lắp đặt chi tiết; đội dự án hỗ trợ qua Zalo khi cần.`}</div>
+  <p class="note">Vật tư hằng tháng (dung dịch, hạt giống, giá thể): khoảng ${vnd(q.month)}. Tất cả là giá tham khảo.</p>
+  <p style="font-weight:600;margin:16px 0 0">So sánh các kiểu giàn khác</p>
+  <div class="alts">${all.map(a=>a.bad.length?`<button type="button" class="no" disabled title="${a.bad.join(', ')}">${M[a.k].name}: ${a.bad[0]}</button>`:`<button type="button" data-k="${a.k}" aria-pressed="${a.k===q.k}">${M[a.k].name}${a.k===best.k?' (đề xuất)':''}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn sun" id="cp">Sao chép phiếu tư vấn</button><span id="copied"></span></div>
+  ${TEAM.zalo?`<p class="note">Sao chép phiếu rồi gửi cho đội dự án qua Zalo: <a href="https://zalo.me/${TEAM.zalo}">zalo.me/${TEAM.zalo}</a> (số ${TEAM.zalo}).</p>`:`<p class="note">Sao chép phiếu rồi gửi cho đội dự án qua Zalo để được tư vấn chi tiết.</p>`}<div id="fb"></div>`;
+}
+function ticket(){const {q,I,pct}=last;return `PHIẾU TƯ VẤN – VƯỜN XANH MỖI NHÀ
+Khách hàng: ${lead.name} – SĐT: ${lead.phone}
+Địa chỉ: ${lead.addr}, ${AREA[lead.area]}
+Lắp đặt: ${I.inst?'tại nhà':'tự lắp theo video hướng dẫn'}
+Không gian: ${SPACE[I.space]}, rộng ${dec(I.w)} m × sâu ${dec(I.d)} m × cao ${dec(I.h)} m
+Mô hình: ${M[q.k].name}, ${q.pipes} ống × ${dec(q.L)} m, ${q.plants} hốc, thùng ${q.tank} lít${q.led?', có đèn LED':''}
+Sản lượng ước tính: ~${dec(q.kg)} kg/tháng (~${pct}% nhu cầu ${I.ppl} người)
+Gói Cơ bản: ${vnd(q.tB)}
+Gói Thông minh: ${vnd(q.tS)}
+Vật tư hằng tháng: ~${vnd(q.month)}
+Tôi chọn gói: ...............`}
+$('out').addEventListener('submit',e=>{
+  if(e.target.id!=='lead')return;e.preventDefault();
+  const name=$('ln').value.trim(),phone=$('lp').value.replace(/[\s.\-]/g,''),area=$('la').value,addr=$('ld').value.trim();
+  const err=!name?'Vui lòng nhập họ và tên.':!/^(0|\+84)(3|5|7|8|9)\d{8}$/.test(phone)?'Số điện thoại chưa đúng (10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09).':!area?'Vui lòng chọn khu vực.':addr.length<5?'Vui lòng nhập địa chỉ cụ thể.':!$('lc').checked?'Vui lòng đánh dấu đồng ý để đội dự án liên hệ.':'';
+  if(err){$('le').textContent=err;return}
+  lead={name,phone,area,addr,at:new Date().toISOString()};editing=false;try{localStorage.setItem('vxmn_lead',JSON.stringify(lead))}catch(x){}
+  run();try{$('out').scrollIntoView({block:'start'})}catch(x){}
+});
+$('out').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(b){pick=b.dataset.k;run('keep');return}
+  if(e.target.id==='editLead'){editing=true;gate();$('ln').focus();return}
+  if(e.target.id==='cp'){const t=ticket();
+    const done=()=>{$('copied').textContent='Đã sao chép'};
+    const fail=()=>{$('fb').innerHTML='<textarea readonly></textarea>';$('fb').firstChild.value=t;$('fb').firstChild.select()};
+    try{navigator.clipboard.writeText(t).then(done,fail)}catch(err){fail()}}
+});
+try{const s=JSON.parse(localStorage.getItem('vxmn')||'null');if(s){$('space').value=s.space;$('w').value=s.w;$('d').value=s.d;$('h').value=s.h;$('sun').value=s.sun;$('ppl').value=s.ppl;$('need').value=s.need}}catch(e){}
+$('f').addEventListener('input',()=>run());$('f').addEventListener('change',()=>run());$('f').addEventListener('submit',e=>e.preventDefault());
+run();
+}
+</script>
+</body>
+</html>
